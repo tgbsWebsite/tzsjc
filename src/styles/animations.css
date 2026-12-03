@@ -1,0 +1,245 @@
+/* =========================================
+   Keyframes
+========================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSubtle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes loaderWordmark {
+  0%, 18% { opacity: 0; transform: translateY(1.1rem); }
+  45%, 78% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-1.1rem); }
+}
+
+@keyframes loaderProgress {
+  0% { transform: scaleX(0); transform-origin: left; }
+  72% { transform: scaleX(1); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: right; }
+}
+
+@keyframes loaderCurtain {
+  to { clip-path: inset(0 0 100% 0); visibility: hidden; }
+}
+
+@keyframes pageReveal {
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes editorialReveal {
+  from { opacity: 0; transform: translateY(115%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes imageReveal {
+  from { clip-path: inset(0 100% 0 0); transform: scale(1.08); }
+  to { clip-path: inset(0); transform: scale(1); }
+}
+
+@keyframes fadeSlideRight {
+  from { opacity: 0; transform: translateX(-1.25rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.entry-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-coral);
+  color: var(--color-white);
+  animation: loaderCurtain 650ms var(--ease-smooth) 1.85s forwards;
+}
+
+.entry-loader::before,
+.entry-loader::after {
+  content: "";
+  position: absolute;
+  width: 30vw;
+  height: 30vw;
+  border: 1px solid rgba(6, 7, 11, 0.32);
+  border-radius: 50%;
+}
+
+.entry-loader::before { transform: translate(-57%, -57%); }
+.entry-loader::after { transform: translate(57%, 57%); }
+
+.entry-loader__wordmark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  animation: loaderWordmark 1.85s var(--ease-smooth) both;
+}
+
+.entry-loader__monogram {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  line-height: 0.9;
+}
+
+.entry-loader__rule { width: 4.5rem; height: 2px; background: var(--color-white); }
+.entry-loader__caption { font-size: 0.72rem; font-weight: var(--weight-bold); letter-spacing: 0.26em; text-transform: uppercase; }
+.entry-loader__progress { position: absolute; right: clamp(1.5rem, 7vw, 6rem); bottom: clamp(2rem, 8vh, 5rem); left: clamp(1.5rem, 7vw, 6rem); height: 2px; background: rgba(6, 7, 11, 0.25); }
+.entry-loader__progress span { display: block; width: 100%; height: 100%; background: var(--color-white); animation: loaderProgress 1.85s var(--ease-smooth) both; }
+
+.app-shell--loading > :not(.entry-loader) { visibility: hidden; }
+.app-shell--ready > :not(.entry-loader) { animation: pageReveal 800ms var(--ease-smooth) both; }
+
+.scroll-reveal-item {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 650ms var(--ease-smooth) var(--reveal-delay, 0ms), transform 800ms var(--ease-smooth) var(--reveal-delay, 0ms);
+}
+
+.scroll-section--visible .scroll-reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   Entrance Utility Classes
+========================================= */
+.animate-fade-in {
+  animation: fadeIn var(--transition-slow) both;
+}
+
+.animate-fade-up {
+  animation: fadeInUp 600ms var(--ease-smooth) both;
+}
+
+.animate-fade-down {
+  animation: fadeInDown 500ms var(--ease-smooth) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 500ms var(--ease-smooth) both;
+}
+
+.animate-float {
+  animation: floatSubtle 4.5s ease-in-out infinite;
+}
+
+/* Stagger Delays */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+/* =========================================
+   Interactive Micro-Transitions
+========================================= */
+.hover-lift {
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.hover-scale {
+  transition: transform var(--transition-base);
+}
+
+.hover-scale:hover {
+  transform: scale(1.03);
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-deep-teal);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-base);
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* =========================================
+   Reduced Motion Accessibility
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,479 @@
+/* =========================================
+   Academic Programs — Palette & Section Base
+========================================= */
+.academic-programs {
+  --ap-bg: var(--color-white, #ffffff);
+  --ap-navy: var(--color-navy);
+  --ap-teal: var(--color-deep-teal);
+  --ap-aqua: var(--color-deep-teal);
+  --ap-lime: var(--color-deep-teal);
+  --ap-ice: var(--color-ice-white, #f3f9f8);
+  --ap-text-muted: #525d66;
+  --ap-divider: rgba(100, 19, 32, 0.42);
+
+  width: 100%;
+  background-color: var(--ap-bg);
+  padding: clamp(2.5rem, 4.5vw, 3.75rem) clamp(1.5rem, 6vw, 5.5rem)
+    clamp(4.75rem, 8vw, 7rem);
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.academic-programs__container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   Centered Section Heading
+========================================= */
+.academic-programs__header {
+text-align: center;
+  max-width: 1140px;
+  margin: 0 auto clamp(3.25rem, 5.5vw, 4.75rem);
+}
+
+.academic-programs__eyebrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.academic-programs__eyebrow-text {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: var(--tracking-wider, 0.09em);
+  text-transform: uppercase;
+  color: var(--ap-teal);
+}
+
+.academic-programs__eyebrow-line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--ap-lime) 0%,
+    rgba(197, 217, 55, 0.45) 100%
+  );
+}
+
+.academic-programs__title {
+font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.7vw, 3.6rem);
+  font-weight: var(--weight-bold, 700);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ap-navy);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.academic-programs__title-accent {
+  font-style: italic;
+  color: var(--ap-teal);
+}
+
+/* =========================================
+   Interactive Area & Numbered Rows
+========================================= */
+.academic-programs__interactive-area {
+  position: relative;
+  width: 100%;
+}
+
+.academic-programs__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.academic-programs__item {
+  position: relative;
+  border-bottom: 1px solid var(--ap-divider);
+  transition: background-color 0.25s ease;
+}
+
+.academic-programs__item:last-child {
+  border-bottom: none;
+}
+
+.academic-programs__row-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  padding: clamp(2.15rem, 3.2vw, 2.85rem) 0.5rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  box-sizing: border-box;
+  transition: transform 0.28s ease;
+}
+
+.academic-programs__row-trigger:focus-visible {
+  outline: 2px solid var(--ap-teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Large Outlined Numbers (01. – 03.) */
+.academic-programs__number {
+  font-family: var(--font-body);
+  font-size: clamp(3rem, 4.8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: transparent;
+  -webkit-text-stroke: 1.35px var(--ap-teal);
+  min-width: clamp(5rem, 7.2vw, 7rem);
+  flex-shrink: 0;
+  user-select: none;
+  transition:
+    color 0.28s ease,
+    transform 0.28s ease;
+}
+
+.academic-programs__item.is-active .academic-programs__number,
+.academic-programs__row-trigger:hover .academic-programs__number {
+  transform: translateX(4px);
+}
+
+/* Thin Vertical Divider between Number and Content */
+.academic-programs__num-divider {
+  width: 1px;
+  height: 54px;
+  background-color: rgba(100, 19, 32, 0.28);
+  flex-shrink: 0;
+}
+
+/* Middle Title & Description Block */
+.academic-programs__row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 52%;
+  min-width: 0;
+}
+
+.academic-programs__row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.academic-programs__row-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  font-weight: var(--weight-semibold, 600);
+  line-height: 1.2;
+  color: var(--ap-navy);
+  transition: color 0.25s ease;
+}
+
+.academic-programs__item.is-active .academic-programs__row-title,
+.academic-programs__row-trigger:hover .academic-programs__row-title {
+  color: var(--ap-teal);
+}
+
+.academic-programs__row-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.1vw, 1.06rem);
+  font-weight: var(--weight-regular, 400);
+  line-height: 1.62;
+  color: var(--ap-text-muted);
+  max-width: 46ch;
+}
+
+.academic-programs__mobile-chevron {
+  display: none;
+  color: var(--ap-teal);
+  flex-shrink: 0;
+  transition: transform 0.28s ease;
+}
+
+/* Hide mobile accordion container on desktop/tablet */
+.academic-programs__mobile-media {
+  display: none;
+}
+
+/* =========================================
+   Shared Right-Side Hover Image Container
+   Overlaps the horizontal list rows above dividers
+========================================= */
+.academic-programs__preview {
+  position: absolute;
+  top: 50%;
+  right: clamp(0.75rem, 2.5vw, 2rem);
+  width: clamp(300px, 30vw, 400px);
+  aspect-ratio: 4 / 4.3;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-50% + 16px)) scale(0.97);
+  transition:
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.38s ease;
+}
+
+.academic-programs__preview.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) scale(1);
+}
+
+.academic-programs__preview-figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--ap-ice);
+  box-shadow: 0 20px 44px rgba(17, 23, 41, 0.14);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.academic-programs__preview-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 22%;
+  animation: ap-image-crossfade 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ap-image-crossfade {
+  from {
+    opacity: 0.35;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-programs__preview,
+  .academic-programs__preview-img,
+  .academic-programs__number,
+  .academic-programs__mobile-media,
+  .academic-programs__mobile-chevron {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* =========================================
+   Laptop (1024px – 1439px)
+========================================= */
+@media (max-width: 1439px) {
+  .academic-programs {
+padding: 3rem 3rem 4.75rem;  }
+
+  .academic-programs__row-trigger {
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    padding: 2rem 0.5rem;
+  }
+
+  .academic-programs__row-body {
+    max-width: 52%;
+  }
+
+  .academic-programs__preview {
+    right: 0.75rem;
+    width: clamp(280px, 28vw, 355px);
+  }
+}
+
+/* =========================================
+   Tablet (768px – 1023px)
+========================================= */
+@media (max-width: 1023px) {
+  .academic-programs {
+padding: 2.5rem 2rem 4rem;  }
+
+  .academic-programs__header {
+    margin-bottom: 2.75rem;
+  }
+
+  .academic-programs__title {
+font-size: clamp(1.9rem, 4.2vw, 2.55rem);  }
+
+  .academic-programs__row-trigger {
+    gap: 1.15rem;
+    padding: 1.65rem 0.25rem;
+  }
+
+  .academic-programs__number {
+    font-size: 2.65rem;
+    min-width: 4.25rem;
+  }
+
+  .academic-programs__num-divider {
+    height: 44px;
+  }
+
+  .academic-programs__row-body {
+    max-width: 54%;
+  }
+
+  .academic-programs__row-title {
+    font-size: 1.55rem;
+  }
+
+  .academic-programs__row-desc {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .academic-programs__preview {
+    right: 0.25rem;
+    width: 235px;
+    aspect-ratio: 4 / 4.2;
+  }
+}
+
+/* =========================================
+   Mobile (320px – 767px)
+   Tap-to-reveal inline accordion image
+========================================= */
+@media (max-width: 767px) {
+  .academic-programs {
+padding: 2.25rem 1.25rem 3.5rem;
+  }
+
+  .academic-programs__header {
+    margin-bottom: 2.25rem;
+  }
+
+  .academic-programs__eyebrow-text {
+    font-size: 0.8rem;
+  }
+
+.academic-programs__title {
+    white-space: normal;
+    font-size: clamp(1.95rem, 7.5vw, 2.45rem);
+    line-height: 1.2;
+  } 
+
+  /* Hide desktop floating preview on mobile */
+  .academic-programs__preview {
+    display: none;
+  }
+
+  .academic-programs__item.is-active {
+    background-color: var(--ap-ice);
+  }
+
+  .academic-programs__row-trigger {
+    align-items: flex-start;
+    gap: 0.95rem;
+    padding: 1.35rem 0.75rem;
+  }
+
+  .academic-programs__number {
+    font-size: 2.15rem;
+    min-width: 3.35rem;
+    -webkit-text-stroke: 1.25px var(--ap-teal);
+    padding-top: 0.1rem;
+  }
+
+  .academic-programs__num-divider {
+    display: none;
+  }
+
+  .academic-programs__row-body {
+    max-width: 100%;
+    flex: 1;
+  }
+
+  .academic-programs__row-title {
+    font-size: 1.42rem;
+  }
+
+  .academic-programs__row-desc {
+    font-size: 0.94rem;
+    max-width: 100%;
+  }
+
+  .academic-programs__mobile-chevron {
+    display: block;
+  }
+
+  .academic-programs__item.is-active .academic-programs__mobile-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Smooth Accordion Image Reveal below selected row */
+  .academic-programs__mobile-media {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.32s ease;
+  }
+
+  .academic-programs__item.is-active .academic-programs__mobile-media {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .academic-programs__mobile-media-inner {
+    overflow: hidden;
+  }
+
+  .academic-programs__mobile-figure {
+    margin: 0 0.75rem 1.25rem;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: var(--ap-bg);
+  }
+
+  .academic-programs__mobile-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+}
+
+/* Small Mobile (320px – 359px) */
+@media (max-width: 359px) {
+  .academic-programs {
+    padding: 3rem 1rem;
+  }
+
+  .academic-programs__title {
+    font-size: 1.72rem;
+  }
+
+  .academic-programs__row-trigger {
+    gap: 0.75rem;
+    padding: 1.15rem 0.5rem;
+  }
+
+  .academic-programs__number {
+    font-size: 1.85rem;
+    min-width: 2.85rem;
+  }
+
+  .academic-programs__row-title {
+    font-size: 1.28rem;
+  }
+
+  .academic-programs__row-desc {
+    font-size: 0.9rem;
+  }
+}

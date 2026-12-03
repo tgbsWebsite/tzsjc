@@ -1,0 +1,397 @@
+/* =========================================
+   Campus Life / Beyond Classrooms
+   Photo-Only Editorial Showcase
+========================================= */
+.campus-life {
+  --cl-bg: var(--color-white, #ffffff);
+  --cl-navy: var(--color-navy);
+  --cl-white: var(--color-white, #ffffff);
+
+  width: 100%;
+  background-color: var(--cl-bg);
+  padding-bottom: clamp(4.5rem, 7.5vw, 6.5rem);
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+/* =========================================
+   Part A: Full-Width Top Photograph & Outlined Heading
+========================================= */
+.campus-life__banner {
+  position: relative;
+  width: 100%;
+  height: clamp(540px, 46vw, 690px);
+  background-color: var(--cl-navy);
+  overflow: hidden;
+}
+
+.campus-life__banner-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.campus-life__banner:hover .campus-life__banner-img {
+  transform: scale(1.02);
+}
+
+/* Subtle Navy-tinted gradient for crisp white stroke legibility */
+.campus-life__banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 23, 41, 0.62) 0%,
+    rgba(17, 23, 41, 0.28) 38%,
+    rgba(17, 23, 41, 0.22) 72%,
+    rgba(17, 23, 41, 0.38) 100%
+  );
+}
+
+.campus-life__heading-wrap {
+  position: absolute;
+  top: clamp(1.75rem, 3.2vw, 2.85rem);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+.campus-life__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.85vw, 3.55rem);
+  font-weight: var(--weight-bold, 700);
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.35px var(--cl-white);
+  white-space: nowrap;
+  margin: 0;
+  text-shadow: 0 2px 18px rgba(17, 23, 41, 0.28);
+}
+
+/* =========================================
+   Part B: Three-Photo Overlapping Collage
+========================================= */
+.campus-life__collage-wrap {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4.5vw, 4rem);
+  box-sizing: border-box;
+}
+
+.campus-life__collage {
+  display: grid;
+  grid-template-columns: 1fr 1.56fr 1fr;
+  align-items: end;
+}
+
+.campus-life__collage-item {
+  position: relative;
+  margin: 0;
+  background-color: var(--cl-white);
+  border: 7px solid var(--cl-white);
+  border-radius: 0;
+  box-sizing: border-box;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.campus-life__collage-frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-off-white, #f4f4f5);
+}
+
+.campus-life__collage-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.campus-life__collage-item:hover .campus-life__collage-img {
+  transform: scale(1.045);
+}
+
+/* Left & Right Side Photographs */
+.campus-life__collage-item--left,
+.campus-life__collage-item--right {
+  z-index: 4;
+  aspect-ratio: 16 / 10.5;
+  margin-top: clamp(-145px, -11.5vw, -105px);
+  margin-bottom: clamp(1.35rem, 2.2vw, 2.15rem);
+  box-shadow: 0 12px 28px rgba(17, 23, 41, 0.08);
+}
+
+.campus-life__collage-item--left {
+  margin-right: -14px;
+}
+
+.campus-life__collage-item--right {
+  margin-left: -14px;
+}
+
+.campus-life__collage-item--left:hover,
+.campus-life__collage-item--right:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(17, 23, 41, 0.14);
+}
+
+/* Center Visually Dominant Photograph */
+.campus-life__collage-item--center {
+  z-index: 5;
+  aspect-ratio: 4 / 3.45;
+  margin-top: clamp(-255px, -19.5vw, -185px);
+  box-shadow: 0 18px 42px rgba(17, 23, 41, 0.16);
+}
+
+.campus-life__collage-item--center:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 48px rgba(17, 23, 41, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-life__banner-img,
+  .campus-life__collage-item,
+  .campus-life__collage-img {
+    transition: none;
+  }
+
+  .campus-life__banner:hover .campus-life__banner-img,
+  .campus-life__collage-item:hover,
+  .campus-life__collage-item:hover .campus-life__collage-img {
+    transform: none;
+  }
+}
+
+/* =========================================
+   Laptop (1024px – 1439px)
+   Covers 1280px and 1024px
+========================================= */
+@media (max-width: 1439px) {
+  .campus-life__banner {
+    height: clamp(470px, 44vw, 580px);
+  }
+
+  .campus-life__heading {
+    font-size: clamp(1.75rem, 3.65vw, 3rem);
+  }
+
+  .campus-life__collage-item {
+    border-width: 6px;
+  }
+
+  .campus-life__collage-item--left,
+  .campus-life__collage-item--right {
+    margin-top: clamp(-120px, -10.5vw, -90px);
+    margin-bottom: 1.35rem;
+  }
+
+  .campus-life__collage-item--center {
+    margin-top: clamp(-215px, -18vw, -155px);
+  }
+}
+
+/* =========================================
+   Tablet (768px – 1023px)
+========================================= */
+@media (max-width: 1023px) {
+  .campus-life {
+    padding-bottom: 4rem;
+  }
+
+  .campus-life__banner {
+    height: 430px;
+  }
+
+  .campus-life__heading-wrap {
+    top: 1.5rem;
+    padding: 0 1.25rem;
+  }
+
+  .campus-life__heading {
+    font-size: clamp(1.42rem, 3.45vw, 1.85rem);
+    -webkit-text-stroke: 1.1px var(--cl-white);
+  }
+
+  .campus-life__collage-wrap {
+    padding: 0 1.5rem;
+  }
+
+  .campus-life__collage {
+    grid-template-columns: 1fr 1.48fr 1fr;
+  }
+
+  .campus-life__collage-item {
+    border-width: 5px;
+  }
+
+  .campus-life__collage-item--left,
+  .campus-life__collage-item--right {
+    margin-top: -78px;
+    margin-bottom: 1rem;
+  }
+
+  .campus-life__collage-item--left {
+    margin-right: -8px;
+  }
+
+  .campus-life__collage-item--right {
+    margin-left: -8px;
+  }
+
+  .campus-life__collage-item--center {
+    margin-top: -138px;
+  }
+}
+
+/* =========================================
+   Mobile (320px – 767px)
+   Covers 390px, 375px, and 320px
+========================================= */
+@media (max-width: 767px) {
+  .campus-life {
+    padding-bottom: 3.5rem;
+  }
+
+  .campus-life__banner {
+    height: 320px;
+  }
+
+  .campus-life__heading-wrap {
+    top: 1.35rem;
+    padding: 0 1rem;
+  }
+
+  .campus-life__heading {
+    white-space: normal;
+    font-size: clamp(1.6rem, 6.8vw, 2.2rem);
+    line-height: 1.18;
+    letter-spacing: 0.02em;
+    -webkit-text-stroke: 1.1px var(--cl-white);
+  }
+
+  .campus-life__collage-wrap {
+    padding: 0 1.25rem;
+  }
+
+  /* Dominant center photo overlaps banner cleanly on top,
+     flanked below by a balanced 2-column row of the two side photos */
+  .campus-life__collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    align-items: stretch;
+  }
+
+  .campus-life__collage-item {
+    border-width: 4px;
+  }
+
+  .campus-life__collage-item--center {
+    grid-column: 1 / -1;
+    order: 1;
+    aspect-ratio: 16 / 11;
+    margin-top: -54px;
+    box-shadow: 0 14px 30px rgba(17, 23, 41, 0.15);
+  }
+
+  .campus-life__collage-item--left {
+    order: 2;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+  }
+
+  .campus-life__collage-item--right {
+    order: 3;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+  }
+}
+
+/* Small Mobile (320px – 359px) */
+@media (max-width: 359px) {
+  .campus-life {
+    padding-bottom: 3rem;
+  }
+
+  .campus-life__banner {
+    height: 280px;
+  }
+
+  .campus-life__heading {
+    font-size: 1.42rem;
+    -webkit-text-stroke: 1px var(--cl-white);
+  }
+
+  .campus-life__collage-wrap {
+    padding: 0 1rem;
+  }
+
+  .campus-life__collage {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .campus-life__collage-item--center {
+    margin-top: -42px;
+  }
+
+  .campus-life__collage-item--left,
+  .campus-life__collage-item--right {
+    aspect-ratio: 16 / 10.5;
+  }
+}
+
+/* Subtle top gradient so the delicate white outline stays crisp */
+.campus-life__banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 23, 41, 0.48) 0%,
+    rgba(17, 23, 41, 0.22) 42%,
+    rgba(17, 23, 41, 0.16) 75%,
+    rgba(17, 23, 41, 0.3) 100%
+  );
+}
+
+/* Full-bleed edge-to-edge heading wrapper */
+.campus-life__heading-wrap {
+  position: absolute;
+  top: clamp(2rem, 5vw, 4.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.campus-life__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 6.4vw, 5.85rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.48);
+  white-space: nowrap;
+  margin: 0;
+  user-select: none;
+}

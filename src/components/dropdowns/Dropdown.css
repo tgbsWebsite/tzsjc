@@ -1,0 +1,138 @@
+/* =========================================
+   Desktop Dropdown Panel (Editorial Stacked Style)
+========================================= */
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 250px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-top: 2px solid var(--color-deep-teal);
+  border-radius: 0;
+  box-shadow: var(--shadow-md);
+  padding: 0;
+  z-index: var(--z-dropdown);
+
+  /* Smooth closed state */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-base),
+    visibility var(--transition-fast);
+}
+
+.nav-dropdown--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.nav-dropdown__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-dropdown__list li {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.nav-dropdown__list li:last-child {
+  border-bottom: none;
+}
+
+.nav-dropdown__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.95rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    padding-left var(--transition-fast);
+}
+.nav-dropdown__link:hover,
+.nav-dropdown__link:focus-visible {
+  background-color: var(--color-ice-white);
+  color: var(--color-deep-teal);
+  padding-left: 1.75rem;
+}
+
+/* Coral accent for primary CTA link (e.g. FYJC Admissions) */
+.nav-dropdown__link--highlight {
+  font-weight: var(--weight-bold);
+  color: var(--color-coral);
+}
+
+.nav-dropdown__link--highlight:hover,
+.nav-dropdown__link--highlight:focus-visible {
+  background-color: rgba(251, 85, 70, 0.06);
+  color: var(--color-coral-hover);
+}
+
+.nav-dropdown__arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.nav-dropdown__link:hover .nav-dropdown__arrow,
+.nav-dropdown__link:focus-visible .nav-dropdown__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* =========================================
+   Mobile Accordion Override (<= 1024px)
+========================================= */
+@media (max-width: 1024px) {
+  .nav-dropdown {
+    position: static;
+    min-width: 100%;
+    border: none;
+    border-left: 2px solid var(--color-aqua);
+    box-shadow: none;
+    background-color: var(--color-ice-white);
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .nav-dropdown--open {
+    display: block;
+  }
+
+  .nav-dropdown__link {
+    padding: 0.85rem 1.15rem;
+    white-space: normal;
+  }
+
+  .nav-dropdown__link:hover,
+  .nav-dropdown__link:focus-visible {
+    padding-left: 1.35rem;
+  }
+}
+
+.nav-dropdown--right {
+  left: auto;
+  right: 0;
+}

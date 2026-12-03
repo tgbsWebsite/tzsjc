@@ -1,0 +1,147 @@
+.course-marquee {
+  --marquee-teal: var(--color-deep-teal);
+  --marquee-bg: var(--color-white, #ffffff);
+  --marquee-gap: clamp(2.25rem, 4.5vw, 4.75rem);
+
+  width: 100%;
+  background-color: var(--marquee-bg);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0; /* Reduced top/bottom strip height */
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.course-marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: tzsjc-marquee-scroll 26s linear infinite;
+}
+
+.course-marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.course-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+  flex-shrink: 0;
+}
+
+.course-marquee__label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 100px;          /* Dialed back from 108px */
+  line-height: 1.02;         /* Tighter vertical box height */
+  transform: scaleY(1.02);   /* Subtle vertical stretch (down from 1.08) */
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.course-marquee__label--outline {
+  color: transparent;
+  -webkit-text-stroke: 1.8px var(--marquee-teal);
+}
+
+.course-marquee__label--solid {
+  color: var(--marquee-teal);
+}
+
+.course-marquee__icon {
+  width: 54px;               /* 👈 ADJUST ICON SIZE TO MATCH TEXT HERE */
+  height: 54px;
+  color: var(--marquee-teal);
+  flex-shrink: 0;
+}
+
+@keyframes tzsjc-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause smoothly on desktop hover */
+@media (hover: hover) {
+  .course-marquee:hover .course-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .course-marquee__track {
+    animation: none;
+  }
+}
+
+/* =========================================
+   Responsive Breakpoints
+========================================= */
+
+/* Tablet (768px – 1024px) */
+@media (max-width: 1024px) {
+  .course-marquee__label {
+    font-size: 72px;
+  }
+
+  .course-marquee__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .course-marquee__track {
+    animation-duration: 22s;
+  }
+}
+
+/* Mobile (360px – 767px) */
+@media (max-width: 767px) {
+  .course-marquee {
+    padding: 1.35rem 0;
+    --marquee-gap: 1.5rem;
+  }
+
+  .course-marquee__label {
+    font-size: 44px;
+  }
+
+  .course-marquee__label--outline {
+    -webkit-text-stroke: 1.25px var(--marquee-teal);
+  }
+
+  .course-marquee__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .course-marquee__track {
+    animation-duration: 18s;
+  }
+}
+
+/* Small Mobile (320px – 359px) */
+@media (max-width: 359px) {
+  .course-marquee {
+    padding: 1.15rem 0;
+    --marquee-gap: 1.25rem;
+  }
+
+  .course-marquee__label {
+    font-size: 36px;
+  }
+
+  .course-marquee__icon {
+    width: 22px;
+    height: 22px;
+  }
+}

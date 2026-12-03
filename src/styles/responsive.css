@@ -1,0 +1,93 @@
+/* =========================================
+   Shared Responsive Grid Helpers
+========================================= */
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.show-mobile-only {
+  display: none;
+}
+
+/* =========================================
+   Large Desktop (<= 1280px)
+========================================= */
+@media (max-width: 1280px) {
+  :root {
+    --container-padding: 1.75rem;
+  }
+}
+
+/* =========================================
+   Laptop / Small Desktop (<= 1024px)
+========================================= */
+@media (max-width: 1024px) {
+  :root {
+    --section-padding-y: 4rem;
+    --container-padding: 1.5rem;
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hide-tablet {
+    display: none !important;
+  }
+}
+
+/* =========================================
+   Tablet (<= 768px)
+========================================= */
+@media (max-width: 768px) {
+  :root {
+    --section-padding-y: 3.25rem;
+    --container-padding: 1.25rem;
+  }
+
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .show-mobile-only {
+    display: block;
+  }
+}
+
+/* =========================================
+   Mobile (<= 480px)
+========================================= */
+@media (max-width: 480px) {
+  :root {
+    --section-padding-y: 2.5rem;
+    --container-padding: 1rem;
+  }
+
+  .btn--lg {
+    padding: 0.875rem 1.5rem;
+    font-size: var(--text-sm);
+  }
+}

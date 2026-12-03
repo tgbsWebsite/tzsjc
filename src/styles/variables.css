@@ -1,0 +1,130 @@
+:root {
+  /* =========================================
+     Brand Colour Palette
+  ========================================= */
+  --color-deep-teal: #641320;
+  --color-navy: #06070B;
+  --color-aqua: #641320;
+  --color-coral: #641320;
+  --color-electric-lime: #641320;
+  --color-white: #FFFFFF;
+  --color-ice-white: #FFFFFF;
+
+  /* =========================================
+     Semantic & Interactive Tokens
+  ========================================= */
+  --color-bg-primary: var(--color-white);
+  --color-bg-secondary: var(--color-white);
+  --color-bg-dark: var(--color-deep-teal);
+  --color-bg-accent: var(--color-deep-teal);
+
+  --color-text-primary: var(--color-navy);
+  --color-text-secondary: rgba(6, 7, 11, 0.72);
+  --color-text-muted: rgba(6, 7, 11, 0.56);
+  --color-text-inverse: var(--color-white);
+  --color-text-inverse-muted: rgba(255, 255, 255, 0.82);
+
+  --color-border-light: rgba(100, 19, 32, 0.22);
+  --color-border-medium: rgba(100, 19, 32, 0.42);
+  --color-border-teal: rgba(100, 19, 32, 0.45);
+
+  --color-coral-hover: #641320;
+  --color-deep-teal-hover: #641320;
+  --color-navy-hover: #06070B;
+  --color-aqua-soft: rgba(100, 19, 32, 0.16);
+  --color-lime-soft: rgba(100, 19, 32, 0.22);
+  --color-focus-ring: rgba(100, 19, 32, 0.55);
+
+  /* =========================================
+     Typography Tokens
+  ========================================= */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 2rem;        /* 32px */
+  --text-4xl: 2.75rem;     /* 44px */
+  --text-5xl: 3.5rem;      /* 56px */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+
+  /* =========================================
+     Spacing Scale
+  ========================================= */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* Layout Tokens */
+  --container-max: 1280px;
+  --container-wide: 1400px;
+  --container-padding: 2rem;
+  --section-padding-y: 5rem;
+
+  /* =========================================
+     Border Radius
+  ========================================= */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+  --radius-full: 50%;
+
+  /* =========================================
+     Shadows
+  ========================================= */
+  --shadow-xs: 0 1px 2px rgba(6, 7, 11, 0.18);
+  --shadow-sm: 0 4px 12px rgba(6, 7, 11, 0.24);
+  --shadow-md: 0 10px 28px rgba(6, 7, 11, 0.3);
+  --shadow-lg: 0 20px 48px rgba(6, 7, 11, 0.38);
+  --shadow-coral: 0 8px 22px rgba(100, 19, 32, 0.38);
+  --shadow-teal: 0 8px 22px rgba(100, 19, 32, 0.38);
+
+  /* =========================================
+     Transitions & Motion
+  ========================================= */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 150ms var(--ease-standard);
+  --transition-base: 260ms var(--ease-smooth);
+  --transition-slow: 450ms var(--ease-smooth);
+
+  /* =========================================
+     Z-Index Layers
+  ========================================= */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+}

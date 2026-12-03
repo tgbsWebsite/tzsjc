@@ -1,0 +1,507 @@
+/* =========================================
+   Vision & Mission — Single-Viewport Editorial Layout
+========================================= */
+.vision-mission {
+  --vm-bg: var(--color-white);
+  --vm-navy: var(--color-navy);
+  --vm-teal: var(--color-deep-teal);
+  --vm-aqua: var(--color-deep-teal);
+  --vm-lime: var(--color-deep-teal);
+  --vm-mint: var(--color-white);
+  --vm-off-white: var(--color-white);
+  --vm-pale-blue: rgba(100, 19, 32, 0.14);
+  --vm-subtitle: var(--color-text-secondary, rgba(21, 56, 77, 0.78));
+
+  width: 100%;
+  /* min-height: 100svh; */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--vm-bg);
+  padding: clamp(2rem, 4vh, 3.25rem) clamp(1.5rem, 5vw, 4.5rem);
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.vision-mission__container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   Subtle Viewport Fade-Up Animation
+========================================= */
+.vision-mission__header,
+.vision-mission__panel {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.6s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow 0.3s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.vision-mission__panel--vision {
+  transition-delay: 0.08s;
+}
+
+.vision-mission__panel--mission {
+  transition-delay: 0.16s;
+}
+
+.vision-mission.is-visible .vision-mission__header,
+.vision-mission.is-visible .vision-mission__panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   Centered Section Header (Compact for 1-Viewport Fit)
+========================================= */
+.vision-mission__header {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto clamp(1.5rem, 3vh, 2.35rem);
+}
+
+.vision-mission__eyebrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.vision-mission__eyebrow-text {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: var(--weight-bold, 700);
+  letter-spacing: 4px;
+  padding-left: 4px;
+  text-transform: uppercase;
+  color: var(--vm-teal);
+}
+
+.vision-mission__eyebrow-line {
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--vm-lime);
+  border-radius: 2px;
+}
+
+.vision-mission__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  font-weight: var(--weight-bold, 700);
+  line-height: 1.12;
+  letter-spacing: var(--tracking-tight, -0.025em);
+  margin: 0 0 0.65rem 0;
+}
+
+.vision-mission__title-prefix {
+  color: var(--vm-navy);
+}
+
+.vision-mission__title-accent {
+  color: var(--vm-teal);
+}
+
+.vision-mission__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  font-weight: var(--weight-regular, 400);
+  line-height: 1.5;
+  color: var(--vm-subtitle);
+  margin: 0 auto;
+  max-width: 58ch;
+}
+
+/* =========================================
+   Two-Column Editorial Panel Grid
+========================================= */
+.vision-mission__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 1.875rem);
+  align-items: stretch;
+}
+
+/* Match the site-wide white editorial card treatment: clear borders, no
+   coloured text-highlights or decorative circles. */
+.vision-mission__panel {
+  border: 1px solid var(--color-border-medium);
+  border-top: 4px solid var(--vm-teal);
+  border-radius: 0;
+  background-color: var(--color-white) !important;
+  box-shadow: none;
+}
+
+.vision-mission__corner,
+.vision-mission__highlight {
+  display: none;
+}
+
+.vision-mission__badge,
+.vision-mission__badge--vision,
+.vision-mission__badge--mission {
+  border-radius: 0;
+  background-color: var(--vm-teal);
+  color: var(--color-white);
+}
+
+.vision-mission__check {
+  border-radius: 0;
+  background-color: var(--vm-teal);
+  color: var(--color-white);
+}
+
+.vision-mission__item-emphasis {
+  color: var(--vm-navy);
+}
+
+.vision-mission.is-visible .vision-mission__panel:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.vision-mission__panel {
+  position: relative;
+  border-radius: 28px;
+  padding: clamp(1.65rem, 2.7vw, 2.45rem);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.vision-mission.is-visible .vision-mission__panel:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md, 0 10px 28px rgba(21, 56, 77, 0.1));
+}
+
+.vision-mission__panel--vision {
+  background-color: var(--vm-mint);
+}
+
+.vision-mission__panel--mission {
+  background-color: var(--vm-off-white);
+}
+
+.vision-mission__panel-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* =========================================
+   Minimal Geometric Corner Accents
+========================================= */
+.vision-mission__corner {
+  position: absolute;
+  width: clamp(100px, 10vw, 140px);
+  height: clamp(100px, 10vw, 140px);
+  border-radius: 50%;
+  background-color: var(--vm-aqua);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vision-mission__corner--top-right {
+  top: calc(clamp(100px, 10vw, 140px) * -0.46);
+  right: calc(clamp(100px, 10vw, 140px) * -0.46);
+}
+
+.vision-mission__corner--bottom-right {
+  bottom: calc(clamp(100px, 10vw, 140px) * -0.46);
+  right: calc(clamp(100px, 10vw, 140px) * -0.46);
+}
+
+/* =========================================
+   Pill Labels (VISION & MISSION)
+========================================= */
+.vision-mission__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.25rem;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: var(--weight-bold, 700);
+  letter-spacing: 3.5px;
+  padding-left: calc(1.25rem + 3.5px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: clamp(1.1rem, 2vh, 1.5rem);
+}
+
+.vision-mission__badge--vision {
+  background-color: var(--vm-bg);
+  color: var(--vm-teal);
+}
+
+.vision-mission__badge--mission {
+  background-color: var(--vm-pale-blue);
+  color: var(--vm-navy);
+}
+
+/* =========================================
+   Left Panel — Dominant Vision Statement
+========================================= */
+.vision-mission__statement {
+  font-family: var(--font-heading);
+  font-size: clamp(1.32rem, 1.85vw, 1.78rem);
+  font-weight: var(--weight-bold, 700);
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--vm-navy);
+  margin: 0;
+}
+
+.vision-mission__highlight {
+  display: inline;
+  padding: 0 0.16em;
+  margin: 0 -0.08em;
+  border-radius: 4px;
+  background: linear-gradient(
+    to bottom,
+    transparent 52%,
+    var(--vm-lime) 52%,
+    var(--vm-lime) 92%,
+    transparent 92%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* =========================================
+   Right Panel — Mission Statements List
+========================================= */
+.vision-mission__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.95rem, 1.6vh, 1.25rem);
+  width: 100%;
+}
+
+.vision-mission__list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.vision-mission__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--vm-lime);
+  color: var(--vm-navy);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.vision-mission__item-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.12vw, 1.08rem);
+  font-weight: var(--weight-regular, 400);
+  line-height: 1.52;
+  color: var(--vm-navy);
+}
+
+.vision-mission__item-emphasis {
+  font-weight: var(--weight-bold, 700);
+  color: var(--vm-teal);
+}
+
+/* =========================================
+   Reduced Motion Support
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .vision-mission__header,
+  .vision-mission__panel {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .vision-mission.is-visible .vision-mission__panel:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* =========================================
+   Laptop (1024px – 1199px)
+========================================= */
+@media (max-width: 1199px) {
+  .vision-mission {
+    padding: 2rem 2.25rem;
+  }
+
+  .vision-mission__panel {
+    padding: 1.65rem 1.55rem;
+  }
+
+  .vision-mission__statement {
+    font-size: clamp(1.25rem, 1.9vw, 1.52rem);
+  }
+
+  .vision-mission__item-text {
+    font-size: 0.96rem;
+  }
+}
+
+/* =========================================
+   Tablet (768px – 1023px)
+========================================= */
+@media (max-width: 1023px) {
+  .vision-mission {
+    min-height: auto;
+    padding: 3.5rem 2rem;
+  }
+
+  .vision-mission__header {
+    margin-bottom: 2.25rem;
+  }
+
+  .vision-mission__panel {
+    border-radius: 24px;
+    padding: 1.85rem 1.65rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .vision-mission__grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .vision-mission__statement {
+    font-size: 1.48rem;
+  }
+
+  .vision-mission__item-text {
+    font-size: 1.02rem;
+  }
+}
+
+/* =========================================
+   Mobile (320px – 767px)
+========================================= */
+@media (max-width: 767px) {
+  .vision-mission {
+    min-height: auto;
+    padding: 3rem 1.25rem;
+  }
+
+  .vision-mission__header {
+    margin-bottom: 2rem;
+  }
+
+  .vision-mission__eyebrow-text {
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    padding-left: 3px;
+  }
+
+  .vision-mission__title {
+    font-size: clamp(1.9rem, 7.8vw, 2.35rem);
+  }
+
+  .vision-mission__subtitle {
+    font-size: 0.95rem;
+  }
+
+  .vision-mission__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .vision-mission__panel {
+    border-radius: 22px;
+    padding: 1.65rem 1.35rem;
+  }
+
+  .vision-mission__corner {
+    width: 88px;
+    height: 88px;
+  }
+
+  .vision-mission__corner--top-right {
+    top: -40px;
+    right: -40px;
+  }
+
+  .vision-mission__corner--bottom-right {
+    bottom: -40px;
+    right: -40px;
+  }
+
+  .vision-mission__badge {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    padding: 0.45rem 1.1rem 0.45rem calc(1.1rem + 3px);
+    margin-bottom: 1.15rem;
+  }
+
+  .vision-mission__statement {
+    font-size: clamp(1.3rem, 5.6vw, 1.55rem);
+    line-height: 1.34;
+  }
+
+  .vision-mission__list {
+    gap: 1rem;
+  }
+
+  .vision-mission__item-text {
+    font-size: 0.96rem;
+    line-height: 1.52;
+  }
+}
+
+/* Small Mobile (320px – 359px) */
+@media (max-width: 359px) {
+  .vision-mission {
+    padding: 2.75rem 1rem;
+  }
+
+  .vision-mission__panel {
+    border-radius: 18px;
+    padding: 1.45rem 1.15rem;
+  }
+
+  .vision-mission__statement {
+    font-size: 1.24rem;
+  }
+
+  .vision-mission__item-text {
+    font-size: 0.92rem;
+  }
+}
+
+/* Keep the simplified editorial treatment at every breakpoint. */
+.vision-mission__panel,
+.vision-mission__panel--vision,
+.vision-mission__panel--mission {
+  border-radius: 0;
+  background-color: var(--color-white);
+}
+
+.vision-mission__badge,
+.vision-mission__badge--vision,
+.vision-mission__badge--mission {
+  background-color: var(--vm-teal);
+  color: var(--color-white);
+}

@@ -1,0 +1,77 @@
+/* =========================================
+   Top Utility Bar
+========================================= */
+.top-bar {
+  width: 100%;
+  background-color: var(--color-deep-teal);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+}
+
+.top-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 42px;
+  padding-block: var(--space-2);
+}
+
+.top-bar__inner.container--wide {
+  max-width: none;
+  padding-inline: clamp(2rem, 3.7vw, 3.75rem);
+}
+
+.top-bar__links,
+.top-bar__link-group,
+.top-bar__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.top-bar__link,
+.top-bar__contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-white);
+  white-space: nowrap;
+  transition: opacity var(--transition-fast);
+}
+
+.top-bar__link:hover,
+.top-bar__contact-item:hover {
+  opacity: 0.82;
+}
+
+.top-bar__divider {
+  color: var(--color-aqua);
+  opacity: 0.65;
+  user-select: none;
+}
+
+/* =========================================
+   Responsive Top Bar
+========================================= */
+@media (max-width: 900px) {
+  .top-bar__links {
+    display: none;
+  }
+
+  .top-bar__inner {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .top-bar__contact {
+    gap: var(--space-2);
+    font-size: 0.72rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,542 @@
+/* =========================================
+   Site Footer — Mapped to :root Tokens
+========================================= */
+.site-footer {
+  --ft-bg-base: var(--color-deep-teal);
+  --ft-bg-deep: var(--color-deep-teal-hover);
+  --ft-aqua: var(--color-aqua);
+  --ft-lime: var(--color-electric-lime);
+  --ft-white: var(--color-white, #FFFFFF);
+  --ft-text-muted: rgba(255, 255, 255, 0.9);
+  --ft-text-subtle: rgba(255, 255, 255, 0.78);
+  --ft-divider: rgba(255, 255, 255, 0.22);
+
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  background-color: var(--ft-bg-base);
+  color: var(--ft-white);
+  /* 135px matches .admissions-cta margin-bottom + 4.5rem clear spacing */
+  padding: calc(135px + 4.5rem) clamp(1.5rem, 5vw, 4.5rem)
+    clamp(2rem, 3.5vw, 2.75rem);
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+/* Subtle Campus Photo Layer visible behind CTA Overlap & Footer Columns */
+/* Subtle Campus Photo Layer visible behind CTA Overlap & Footer Columns */
+.site-footer__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url("https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1800&q=80");
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.site-footer__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(100, 19, 32, 0.64) 0%,
+    rgba(100, 19, 32, 0.76) 55%,
+    rgba(100, 19, 32, 0.84) 100%
+  );
+}
+.site-footer__container {
+  position: relative;
+  z-index: 3;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   Desktop 4-Column Grid Layout
+========================================= */
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr) minmax(0, 1fr) minmax(
+      0,
+      1.25fr
+    );
+  gap: clamp(2.25rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+.site-footer__col {
+  min-width: 0;
+}
+
+/* Column Headings & Electric Lime Accent Underline */
+.site-footer__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.38rem, 1.85vw, 1.72rem);
+  font-weight: var(--weight-semibold, 600);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--ft-white);
+  margin: 0 0 0.85rem 0;
+}
+
+.site-footer__accent-line {
+  display: block;
+  width: 48px;
+  height: 3px;
+  background-color: var(--ft-lime);
+  margin-bottom: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+/* =========================================
+   Column 1: About TZSJC & Social Icons
+========================================= */
+.site-footer__description {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: var(--weight-regular, 400);
+  line-height: 1.72;
+  color: var(--ft-text-muted);
+  max-width: 34ch;
+  margin: 0 0 1.75rem 0;
+}
+
+.site-footer__socials {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.site-footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-xs, 4px);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--ft-white);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+a.site-footer__social-link:hover {
+  background-color: var(--ft-lime);
+  color: var(--color-navy, #15384D);
+  transform: translateY(-2px);
+}
+
+.site-footer__social-link--pending {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.site-footer__social-link:focus-visible {
+  outline: 2px solid var(--ft-lime);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   Columns 2 & 3: Navigation & Resource Lists
+========================================= */
+.site-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.site-footer__list-item {
+  margin: 0;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: var(--weight-regular, 400);
+  line-height: 1.45;
+  color: var(--ft-text-muted);
+  text-decoration: none;
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.site-footer__link--btn {
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+a.site-footer__link:hover,
+button.site-footer__link:hover {
+  color: var(--ft-lime);
+  transform: translateX(3px);
+}
+
+.site-footer__link--pending {
+  cursor: default;
+}
+
+.site-footer__link:focus-visible {
+  outline: 2px solid var(--ft-lime);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* =========================================
+   Column 4: Get in Touch
+========================================= */
+.site-footer__contact-list {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--ft-divider);
+}
+
+.site-footer__contact-item:first-child {
+  padding-top: 0;
+}
+
+.site-footer__contact-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.site-footer__contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 0.1rem;
+  color: var(--ft-lime);
+  flex-shrink: 0;
+}
+
+.site-footer__contact-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.site-footer__contact-value {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: var(--weight-semibold, 600);
+  line-height: 1.45;
+  color: var(--ft-white);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  transition: color var(--transition-base);
+}
+
+.site-footer__contact-value--link:hover {
+  color: var(--ft-lime);
+}
+
+.site-footer__contact-value--link:focus-visible {
+  outline: 2px solid var(--ft-lime);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.site-footer__contact-sublabel {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: var(--weight-regular, 400);
+  line-height: 1.4;
+  color: var(--ft-text-subtle);
+}
+
+/* =========================================
+   Bottom Copyright & Brand Bar
+========================================= */
+.site-footer__bottom {
+  margin-top: clamp(3rem, 5vw, 4.25rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--ft-divider);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.site-footer__brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ft-white);
+}
+
+.site-footer__brand-link:focus-visible {
+  outline: 2px solid var(--ft-lime);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.site-footer__logo-img {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+/* Temporary Text-Based Brand Mark */
+.site-footer__brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-footer__brand-icon {
+  color: var(--ft-white);
+  flex-shrink: 0;
+}
+
+.site-footer__brand-divider {
+  width: 1px;
+  height: 28px;
+  background-color: rgba(198, 240, 46, 0.75);
+  flex-shrink: 0;
+}
+
+.site-footer__brand-acronym {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--ft-white);
+}
+
+.site-footer__brand-full {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.11em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--ft-text-muted);
+}
+
+/* Copyright & Legal Links */
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.site-footer__copyright {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: var(--weight-regular, 400);
+  line-height: 1.5;
+  color: var(--ft-text-muted);
+  margin: 0;
+}
+
+.site-footer__legal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.site-footer__legal-item {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 1rem;
+  margin-left: 1rem;
+  border-left: 1px solid var(--ft-divider);
+}
+
+.site-footer__legal-link {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: var(--weight-regular, 400);
+  color: var(--ft-text-muted);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+a.site-footer__legal-link:hover {
+  color: var(--ft-lime);
+}
+
+.site-footer__legal-link:focus-visible {
+  outline: 2px solid var(--ft-lime);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__social-link,
+  .site-footer__link,
+  .site-footer__contact-value,
+  .site-footer__legal-link {
+    transition: none;
+  }
+
+  a.site-footer__social-link:hover,
+  a.site-footer__link:hover,
+  button.site-footer__link:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   Laptop (1024px – 1439px)
+========================================= */
+@media (max-width: 1439px) {
+  .site-footer {
+    /* 120px matches .admissions-cta laptop margin-bottom + 4rem clear spacing */
+    padding: calc(120px + 4rem) 2.5rem 2.25rem;
+  }
+
+  .site-footer__grid {
+    gap: 2.25rem;
+  }
+
+  .site-footer__heading {
+    font-size: 1.45rem;
+  }
+}
+
+/* =========================================
+   Tablet (768px – 1023px)
+========================================= */
+@media (max-width: 1023px) {
+  .site-footer {
+    /* 95px matches .admissions-cta tablet margin-bottom + 3.5rem clear spacing */
+    padding: calc(95px + 3.5rem) 2rem 2rem;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.75rem 2.5rem;
+  }
+
+  .site-footer__description {
+    max-width: 42ch;
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+}
+
+/* =========================================
+   Mobile (320px – 767px)
+========================================= */
+@media (max-width: 767px) {
+  .site-footer {
+    padding: 3.25rem 1.25rem 2rem;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2.35rem;
+  }
+
+  .site-footer__heading {
+    font-size: 1.42rem;
+  }
+
+  .site-footer__description {
+    max-width: 100%;
+    margin-bottom: 1.35rem;
+  }
+
+  .site-footer__social-link {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-footer__list {
+    gap: 0.45rem;
+  }
+
+  .site-footer__link {
+    min-height: 40px;
+  }
+
+  .site-footer__contact-item {
+    padding: 0.9rem 0;
+  }
+
+  .site-footer__contact-value--link {
+    display: inline-block;
+    padding: 0.2rem 0;
+  }
+
+  .site-footer__bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .site-footer__legal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .site-footer__legal-item:first-child {
+    padding-left: 0;
+    margin-left: 0;
+    border-left: none;
+  }
+}
+
+/* Small Mobile (320px – 359px) */
+@media (max-width: 359px) {
+  .site-footer {
+    padding: 2.75rem 1rem 1.75rem;
+  }
+
+  .site-footer__brand-mark {
+    gap: 0.55rem;
+  }
+
+  .site-footer__brand-acronym {
+    font-size: 1.25rem;
+  }
+
+  .site-footer__brand-full {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+}
