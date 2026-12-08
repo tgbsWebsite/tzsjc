@@ -199,7 +199,7 @@
   width: 100%;
   background-color: var(--color-white);
   border-top: 1px solid var(--color-border-light);
-  padding: clamp(1.5rem, 3vw, 2.25rem) var(--container-padding);
+  /* padding: clamp(1.5rem, 3vw, 2.25rem) var(--container-padding); */
 }
 
 .hero-highlights__inner {

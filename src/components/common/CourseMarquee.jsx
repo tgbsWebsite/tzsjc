@@ -7,7 +7,7 @@ const DEFAULT_MARQUEE_ITEMS = [
   { id: "arts", label: "ARTS", variant: "outline" },
   { id: "commerce", label: "COMMERCE", variant: "outline" },
 ];
-export default function CourseMarquee({ items = DEFAULT_MARQUEE_ITEMS }) {
+export default function CourseMarquee({ items = DEFAULT_MARQUEE_ITEMS, tone = "light" }) {
   const renderGroup = (groupKey, isHidden = false) => (
     <div className="course-marquee__group" aria-hidden={isHidden || undefined}>
       {items.map((item) => (
@@ -29,7 +29,7 @@ export default function CourseMarquee({ items = DEFAULT_MARQUEE_ITEMS }) {
 
   return (
     <section
-      className="course-marquee"
+      className={`course-marquee ${tone === "red" ? "course-marquee--red" : ""}`}
       aria-label="Academic areas and student life highlights"
     >
       <div className="course-marquee__track">

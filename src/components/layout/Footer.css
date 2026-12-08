@@ -23,6 +23,29 @@
   overflow-x: clip;
 }
 
+/* Internal pages use the quieter, light footer treatment from the academic
+   layouts. The homepage deliberately retains the photographic dark footer. */
+.site-footer--internal {
+  --ft-bg-base: #fbf6f5;
+  --ft-bg-deep: #f7eeec;
+  --ft-white: #231417;
+  --ft-text-muted: #5d5052;
+  --ft-text-subtle: #7d6d70;
+  --ft-divider: rgba(100, 19, 32, 0.18);
+  padding-top: clamp(3.5rem, 6vw, 5.25rem);
+  background: #fbf6f5;
+}
+
+.site-footer--internal .site-footer__bg,
+.site-footer--internal .site-footer__overlay { display: none; }
+.site-footer--internal .site-footer__heading,
+.site-footer--internal .site-footer__contact-value,
+.site-footer--internal .site-footer__brand-link,
+.site-footer--internal .site-footer__brand-acronym { color: #641320; }
+.site-footer--internal .site-footer__social-link { background: #f1e1df; color: #641320; }
+.site-footer--internal .site-footer__brand-icon { color: #641320; }
+.site-footer--internal .site-footer__brand-divider { background-color: rgba(100, 19, 32, 0.35); }
+
 /* Subtle Campus Photo Layer visible behind CTA Overlap & Footer Columns */
 /* Subtle Campus Photo Layer visible behind CTA Overlap & Footer Columns */
 .site-footer__bg {
@@ -365,6 +388,25 @@ button.site-footer__link:hover {
   margin: 0;
 }
 
+.site-footer__developer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--ft-divider);
+  color: var(--ft-text-subtle);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.site-footer__developer span {
+  color: var(--ft-white);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.015em;
+}
+
 .site-footer__legal-list {
   list-style: none;
   margin: 0;
@@ -512,6 +554,11 @@ a.site-footer__legal-link:hover {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.65rem;
+  }
+
+  .site-footer__developer {
+    padding-left: 0;
+    border-left: none;
   }
 
   .site-footer__legal-item:first-child {

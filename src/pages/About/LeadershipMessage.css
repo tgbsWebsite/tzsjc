@@ -1,0 +1,241 @@
+.chairman-page {
+  color: #181214;
+  text-align: left;
+  background: #fff;
+}
+
+.chairman-wrap {
+  width: min(1240px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.chairman-hero {
+  position: relative;
+  min-height: 285px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: url("https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1800&q=85") center 46% / cover;
+}
+
+.chairman-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(100, 19, 32, 0.54);
+}
+
+.chairman-hero__content {
+  position: relative;
+  text-align: center;
+}
+
+.chairman-hero h1 {
+  margin: 0 0 14px;
+  color: #fff;
+  font: 700 clamp(3rem, 6vw, 5.7rem) / 1 var(--font-heading);
+}
+
+.chairman-hero p {
+  color: #fff;
+}
+
+.chairman-hero span {
+  margin-inline: 12px;
+}
+
+.chairman-message {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  align-items: center;
+  gap: 76px;
+  padding-block: 70px;
+}
+
+.chairman-message__portrait-wrap {
+  position: relative;
+  padding-left: 48px;
+}
+
+.chairman-message__portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.76;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Fixed circular emblem seal */
+.chairman-message__seal {
+  position: absolute;
+  z-index: 2;
+  top: 52px;
+  left: 48px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 144px;
+  height: 144px;
+  padding: 4px;
+  border: 2px solid #641320;
+  border-radius: 50%;
+  background: #fff;
+  color: #641320;
+  box-shadow: 0 12px 28px rgba(100, 19, 32, 0.14);
+}
+
+.chairman-message__seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: visible;
+}
+
+.chairman-message__seal text {
+  fill: currentColor;
+  font-size: 6.6px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.chairman-message__eyebrow {
+  margin: 0 0 16px;
+  color: #641320;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.chairman-message h2 {
+  margin: 0;
+  font: 700 clamp(2.35rem, 4.3vw, 4.2rem) / 1.08 var(--font-heading);
+}
+
+.chairman-message__role {
+  margin: 8px 0 25px;
+  color: #756d6d;
+  font-size: 1.22rem;
+}
+
+.chairman-message__rule {
+  display: block;
+  width: 95px;
+  height: 6px;
+  margin-bottom: 30px;
+  background: #641320;
+}
+
+.chairman-message__content > p:not(.chairman-message__eyebrow):not(.chairman-message__role) {
+  margin: 0 0 24px;
+  font-size: 1.08rem;
+  line-height: 1.56;
+}
+
+.chairman-quote {
+  display: grid;
+  grid-template-columns: 80px 1fr 0.72fr;
+  align-items: center;
+  gap: 26px;
+  margin-bottom: 74px;
+  padding: 47px 45px;
+  border-radius: 25px;
+  background: linear-gradient(110deg, #f8e9ea, #fbf5f4);
+}
+
+.chairman-quote__mark {
+  width: 58px;
+  height: 58px;
+  color: #641320;
+  fill: #641320;
+}
+
+.chairman-quote blockquote {
+  margin: 0;
+  padding-right: 35px;
+  border-right: 1px solid rgba(100, 19, 32, 0.35);
+  font: italic 700 clamp(1.75rem, 3.1vw, 2.75rem) / 1.28 var(--font-heading);
+}
+
+.chairman-quote em {
+  color: #641320;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.chairman-quote__signature {
+  display: flex;
+  flex-direction: column;
+}
+
+.chairman-quote__signature > span {
+  margin-bottom: 5px;
+  color: #151011;
+  font: italic 2.1rem / 1 "Brush Script MT", cursive;
+  transform: rotate(-5deg);
+}
+
+.chairman-quote__signature strong {
+  color: #641320;
+  font-size: 1.22rem;
+}
+
+.chairman-quote__signature small {
+  margin-top: 5px;
+  color: #746b6d;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+  .chairman-wrap {
+    width: min(100% - 32px, 1240px);
+  }
+
+  .chairman-hero {
+    min-height: 220px;
+  }
+
+  .chairman-message {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-block: 42px;
+  }
+
+  .chairman-message__portrait-wrap {
+    width: min(100% - 24px, 430px);
+    padding-left: 36px;
+    margin-inline: auto;
+  }
+
+  .chairman-message__seal {
+    top: 32px;
+    left: 36px;
+    width: 112px;
+    height: 112px;
+  }
+
+  .chairman-message__content > p:not(.chairman-message__eyebrow):not(.chairman-message__role) {
+    font-size: 1rem;
+  }
+
+  .chairman-quote {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 30px;
+    margin-bottom: 45px;
+  }
+
+  .chairman-quote blockquote {
+    padding: 0;
+    border: 0;
+  }
+
+  .chairman-quote__mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .chairman-quote__signature {
+    padding-top: 16px;
+    border-top: 1px solid rgba(100, 19, 32, 0.35);
+  }
+}

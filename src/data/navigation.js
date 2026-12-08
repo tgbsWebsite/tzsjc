@@ -17,17 +17,17 @@ export const CONTACT_INFO = {
 
 export const MAIN_NAV_LINKS = [
   { label: "Home", to: "/" },
-  {
+{
     label: "About Us",
     to: "/about",
     children: [
       { label: "About the Institute", to: "/about#institute" },
-      { label: "Chairman's Message", to: "/about#chairman-message" },
-      { label: "Trustee's Message", to: "/about#trustee-message" },
-      { label: "CEO's Message", to: "/about#ceo-message" },
-      { label: "CFO's Message", to: "/about#cfo-message" },
-      { label: "Principal's Message", to: "/about#principal-message" },
-      { label: "Vice Principal's Message", to: "/about#vice-principal-message" },
+      { label: "Chairman's Message", to: "/about/chairman-message" },
+      { label: "Trustee's Message", to: "/about/trustee-message" },
+      { label: "CEO's Message", to: "/about/ceo-message" },
+      { label: "CFO's Message", to: "/about/cfo-message" },
+      { label: "Principal's Message", to: "/about/principal-message" },
+      { label: "Vice Principal's Message", to: "/about/vice-principal-message" },
       { label: "Infrastructure", to: "/about#infrastructure" },
       { label: "Organogram", to: "/about#organogram" },
     ],
@@ -48,9 +48,9 @@ export const MAIN_NAV_LINKS = [
     label: "Academic",
     to: "/academic",
     children: [
-      { label: "Science", to: "/academic#science" },
-      { label: "Commerce", to: "/academic#commerce" },
-      { label: "Arts", to: "/academic#arts" },
+      { label: "Science", to: "/academic/science" },
+      { label: "Commerce", to: "/academic/commerce" },
+      { label: "Arts", to: "/academic/arts" },
     ],
   },
   { label: "Faculties", to: "/faculties" },

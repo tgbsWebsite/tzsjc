@@ -52,7 +52,8 @@ export default function AboutPreview({
                   startOffset="50%"
                   textAnchor="middle"
                 >
-                •  THAKUR Zagdu Singh JUNIOR COLLEGE  • TZSJC •
+                •  Thakur Zagdu Singh Junior college of Science, Commerce and Arts 
+  • TZSJC •
                 </textPath>
               </text>
 
@@ -81,7 +82,8 @@ export default function AboutPreview({
           <figure className="about-preview__photo about-preview__photo--secondary">
             <img
               src={secondaryImage}
-              alt="Placeholder for Thakur Zagdu Singh Junior College student on campus"
+              alt="Placeholder for Thakur Zagdu Singh Junior college of Science, Commerce and Arts 
+ student on campus"
               className="about-preview__img"
               loading="lazy"
             />

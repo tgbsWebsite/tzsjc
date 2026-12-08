@@ -9,8 +9,7 @@
 
   width: 100%;
   background-color: var(--cl-bg);
-  padding-bottom: clamp(4.5rem, 7.5vw, 6.5rem);
-  box-sizing: border-box;
+padding-bottom: clamp(6rem, 10vw, 9rem);  box-sizing: border-box;
   overflow-x: clip;
 }
 

@@ -11,6 +11,17 @@ import AdmissionsCTA from "./pages/Home/AdmissionsCTA";
 import Footer from "./components/layout/Footer";
 import VisionMission from "./pages/Home/VisionMission";
 import Loader from "./components/common/Loader";
+import Science from "./pages/Academics/Science";
+import Commerce from "./pages/Academics/Commerce";
+import Arts from "./pages/Academics/Arts";
+import About from "./pages/About/About";
+import LeadershipMessage from "./pages/About/LeadershipMessage";
+import ChairmanMessage from "./pages/About/ChairmanMessage";
+import TrusteeMessage from "./pages/About/TrusteeMessage";
+import CeoMessage from "./pages/About/CeoMessage";
+import CfoMessage from "./pages/About/CfoMessage";
+import PrincipalMessage from "./pages/About/PrincipalMessage";
+import VicePrincipalMessage from "./pages/About/VicePrincipalMessage";
 
 
 function App() {
@@ -80,6 +91,18 @@ function App() {
             </main>
           }
         />
+        <Route path="/academic/science" element={<Science />} />
+        <Route path="/academic/commerce" element={<Commerce />} />
+        <Route path="/academic/arts" element={<Arts />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/about/chairman-message" element={<LeadershipMessage />} />
+        <Route path="/about/chairman-message" element={<ChairmanMessage />} />
+        <Route path="/about/trustee-message" element={<TrusteeMessage />} />
+        <Route path="/about/ceo-message" element={<CeoMessage />} />
+        <Route path="/about/cfo-message" element={<CfoMessage />} />
+        <Route path="/about/principal-message" element={<PrincipalMessage />} />
+        <Route path="/about/vice-principal-message" element={<VicePrincipalMessage />} />
+        <Route path="/academic" element={<Science />} />
       </Routes>
       <Footer />
     </div>

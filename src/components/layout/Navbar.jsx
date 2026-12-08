@@ -66,10 +66,10 @@ export default function Navbar() {
       className={`navbar ${isScrolled ? "navbar--scrolled" : ""}`}
     >
       <div className="container container--wide navbar__inner">
-        <Link to="/" className="navbar__brand" aria-label="Thakur Zagdu Singh Junior College Home">
+        <Link to="/" className="navbar__brand" aria-label="Thakur Zagdu Singh Junior College of Science, Commerce and Arts Home">
           <img
             src="/assets/logo/TZSJC%20Digital%20Logo%20Full@4x.png"
-            alt="Thakur Zagdu Singh Junior College"
+            alt="Thakur Zagdu Singh Junior College of Science, Commerce and Arts"
             className="navbar__logo-img"
           />
         </Link>

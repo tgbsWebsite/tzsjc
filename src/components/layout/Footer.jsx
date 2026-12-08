@@ -14,38 +14,38 @@ import "./Footer.css";
 /**
  * Central configuration for the TZSJC Footer.
  * - Replace null URLs/hrefs and placeholder contact strings once official
- *   details are confirmed by Thakur Zagdu Singh Junior College.
+ *   details are confirmed by Thakur Zagdu Singh Junior College of Science, Commerce and Arts.
  */
 const DEFAULT_FOOTER_DATA = {
-  collegeName: "Thakur Zagdu Singh Junior College",
+  collegeName: "Thakur Zagdu Singh Junior College of Science, Commerce and Arts",
   description:
     "A newly established junior college dedicated to creating meaningful learning opportunities, encouraging curiosity and supporting the academic and personal growth of young minds.",
   logoSrc: null, // Set to "/assets/logo/tzsjc-logo.png" once the official logo file is added
-  logoAlt: "Thakur Zagdu Singh Junior College Logo",
+  logoAlt: "Thakur Zagdu Singh Junior College of Science, Commerce and Arts Logo",
   backgroundImage: null, // Set to "/assets/images/campus-footer.jpg" once an official campus photo is available
 
   socialLinks: [
     {
       id: "instagram",
-      label: "Thakur Zagdu Singh Junior College on Instagram",
+      label: "Thakur Zagdu Singh Junior College of Science, Commerce and Arts on Instagram",
       url: null, // Add official Instagram URL when confirmed
       Icon: Instagram,
     },
     {
       id: "youtube",
-      label: "Thakur Zagdu Singh Junior College on YouTube",
+      label: "Thakur Zagdu Singh Junior College of Science, Commerce and Arts on YouTube",
       url: null, // Add official YouTube URL when confirmed
       Icon: Youtube,
     },
     {
       id: "linkedin",
-      label: "Thakur Zagdu Singh Junior College on LinkedIn",
+      label: "Thakur Zagdu Singh Junior College of Science, Commerce and Arts on LinkedIn",
       url: null, // Add official LinkedIn URL when confirmed
       Icon: Linkedin,
     },
     {
       id: "facebook",
-      label: "Thakur Zagdu Singh Junior College on Facebook",
+      label: "Thakur Zagdu Singh Junior College of Science, Commerce and Arts on Facebook",
       url: null, // Add official Facebook URL when confirmed
       Icon: Facebook,
     },
@@ -153,7 +153,7 @@ const DEFAULT_FOOTER_DATA = {
     },
   ],
 
-  copyright: "© 2026 Thakur Zagdu Singh Junior College. All rights reserved.",
+  copyright: "© 2026 Thakur Zagdu Singh Junior College of Science, Commerce and Arts. All rights reserved.",
   legalLinks: [
     {
       id: "privacy-policy",
@@ -281,7 +281,7 @@ export default function Footer({ data = DEFAULT_FOOTER_DATA }) {
   };
 
   return (
-    <footer className="site-footer">
+    <footer className={`site-footer ${location.pathname !== "/" ? "site-footer--internal" : ""}`}>
       {/* Configurable Background Layer (Subtle Architectural/Campus Backdrop) */}
       <div
         className="site-footer__bg"
@@ -428,7 +428,7 @@ export default function Footer({ data = DEFAULT_FOOTER_DATA }) {
               to="/"
               className="site-footer__brand-link"
               onClick={handleHomeClick}
-              aria-label="Thakur Zagdu Singh Junior College Home"
+              aria-label="Thakur Zagdu Singh Junior College of Science, Commerce and Arts Home"
             >
               {logoSrc ? (
                 <img
@@ -465,6 +465,9 @@ export default function Footer({ data = DEFAULT_FOOTER_DATA }) {
           {/* Right: Copyright & Legal Links */}
           <div className="site-footer__legal">
             <p className="site-footer__copyright">{copyright}</p>
+            <p className="site-footer__developer">
+              Developed by <span>ZCT Marketing Team</span>
+            </p>
 
             {legalLinks.length > 0 && (
               <ul className="site-footer__legal-list">
